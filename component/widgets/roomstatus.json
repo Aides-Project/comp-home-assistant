@@ -1,7 +1,7 @@
 {
   "presentationVersion": 4,
-  "emptyState": "@l10n:empty",
-  "errorState": "@l10n:error",
+  "emptyState": "@l10n:widget.roomEmpty",
+  "errorState": "@l10n:widget.roomError",
   "dataSources": [
     {
       "id": "devices",
@@ -12,7 +12,9 @@
   ],
   "title": "@l10n:widget.roomstatus.name",
   "accessibility": "@l10n:widget.help",
-  "state": {},
+  "state": {
+    "hidden": false
+  },
   "actions": [],
   "target": "room",
   "layout": [
@@ -104,7 +106,7 @@
     },
     {
       "type": "text",
-      "text": "@l10n:about"
+      "text": "@l10n:widget.roomAbout"
     },
     {
       "type": "list",
@@ -116,20 +118,23 @@
         "unit",
         "level",
         "id",
-        "kind"
+        "kind",
+        "integration",
+        "capability",
+        "sampledAt"
       ],
       "columns": {
         "title": {
           "label": "@l10n:field.title"
         },
         "state": {
-          "label": "@l10n:field.state"
+          "label": "@l10n:widget.value"
         },
         "unit": {
           "label": "@l10n:field.unit"
         },
         "level": {
-          "label": "@l10n:field.level"
+          "label": "@l10n:widget.level"
         },
         "id": {
           "label": "@l10n:field.id",
@@ -138,8 +143,91 @@
         "kind": {
           "label": "@l10n:field.kind",
           "detail": true
+        },
+        "integration": {
+          "label": "@l10n:field.integration",
+          "detail": true
+        },
+        "capability": {
+          "label": "@l10n:field.capability",
+          "detail": true
+        },
+        "sampledAt": {
+          "label": "@l10n:field.sampledAt",
+          "detail": true,
+          "format": "dateTime",
+          "timeZone": "local"
         }
-      }
+      },
+      "children": [
+        {
+          "type": "picker",
+          "id": "capabilityLabel",
+          "title": "@l10n:field.capability",
+          "initialField": "capability",
+          "visibleWhen": "hidden",
+          "options": [
+            "power",
+            "dim",
+            "temperature",
+            "illuminance",
+            "humidity",
+            "group",
+            "read",
+            "preset"
+          ],
+          "optionLabels": [
+            "@l10n:room.capability.power",
+            "@l10n:room.capability.dim",
+            "@l10n:room.capability.temperature",
+            "@l10n:room.capability.illuminance",
+            "@l10n:room.capability.humidity",
+            "@l10n:room.capability.group",
+            "@l10n:room.capability.read",
+            "@l10n:room.capability.preset"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "integrationLabel",
+          "title": "@l10n:field.integration",
+          "initialField": "integration",
+          "visibleWhen": "hidden",
+          "options": [
+            "hue",
+            "smartthings",
+            "homeassistant"
+          ],
+          "optionLabels": [
+            "@l10n:room.integration.hue",
+            "@l10n:room.integration.smartthings",
+            "@l10n:room.integration.homeassistant"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "stateLabel",
+          "title": "@l10n:field.state",
+          "initialField": "state",
+          "visibleWhen": "hidden",
+          "options": [
+            "on",
+            "off",
+            "unknown",
+            "unavailable"
+          ],
+          "optionLabels": [
+            "@l10n:room.state.on",
+            "@l10n:room.state.off",
+            "@l10n:room.state.unknown",
+            "@l10n:room.state.unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:widget.roomGuide"
     }
   ]
 }
