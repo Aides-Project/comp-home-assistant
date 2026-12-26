@@ -50,5 +50,33 @@
         "把书房的台灯调到 60%。"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "room",
+      "name": "Room controls",
+      "entry": "views/room.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Sensor history",
+      "entry": "views/history.json",
+      "requires": [
+        "connector:homehistory"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "roomstatus",
+      "name": "Room status",
+      "entry": "widgets/roomstatus.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    }
   ]
 }

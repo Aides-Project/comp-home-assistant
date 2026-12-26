@@ -40,3 +40,35 @@ test('Chat safety and bilingual discovery',()=>{
   const skill=read(manifest.skills[0].entry)
   for(const phrase of ['书房还有哪盏灯亮着','approved local model','Never replay','verified receipt','exact resource and version'])assert(skill.includes(phrase))
 })
+
+test('Each action uses the current row and original room version',()=>{
+  const [room,history]=manifest.views.map(v=>JSON.parse(read(v.entry)))
+  assert.deepEqual(room.actions.map(a=>a.id),['on','off','dim','apply'])
+  for(const action of room.actions){
+    assert.equal(action.input.version,'$data.devices.version')
+    assert.equal(action.input.resource,'$data.devices.resource')
+    assert.equal(action.input.id,'$row.id')
+    assert(room.layout.some(item=>item.type==='result' && item.action===action.id))
+  }
+  assert.equal(room.actions.at(-1).input.target,'$row.state')
+  assert.equal(room.actions.at(-1).input.percent,'$row.level')
+  assert.equal(history.actions.length,0)
+  assert.deepEqual(manifest.views[1].requires,['connector:homehistory'])
+  assert(history.layout.some(item=>item.type==='chart'&&item.fields.join('/')==='label/value'))
+  assert(history.layout.some(item=>item.type==='table'&&item.fields.includes('sample')))
+})
+test('Dashboard is read-only and opens the corresponding room',()=>{
+  const widget=JSON.parse(read(manifest.widgets[0].entry))
+  assert.equal(widget.target,manifest.views[0].id)
+  assert.deepEqual(widget.actions,[])
+  assert.deepEqual(widget.dataSources.map(source=>source.operation),['devices'])
+})
+test('All referenced UI strings are present in English and Simplified Chinese',()=>{
+  const [en,zh]=['en','zh-Hans'].map(lang=>JSON.parse(read('locales/'+lang+'.json')))
+  assert.deepEqual(Object.keys(zh).sort(),Object.keys(en).sort())
+  for(const page of [...manifest.views,...manifest.widgets]){
+    const content=read(page.entry)
+    assert.equal(JSON.parse(content).presentationVersion,4)
+    for(const [,key] of content.matchAll(/@l10n:([\w.-]+)/g)) assert(en[key]?.trim()&&zh[key]?.trim(),key)
+  }
+})
