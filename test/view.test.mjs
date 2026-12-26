@@ -64,3 +64,51 @@ test('Approval uses the selected entity and room snapshot, never a capability su
     assert.deepEqual(action.input, { ...target, ...proposal })
   }
 })
+
+test('Room observation and optional sensor sample use separate local timestamps', () => {
+  const header = flatten(room.layout).filter(node => node.type === 'text' && node.source === 'devices')
+  assert.deepEqual(header.flatMap(node => node.fields), ['source', 'room', 'asOf', 'status'])
+  const observation = header.find(node => node.fields.includes('asOf')).columns.asOf
+  for (const time of [observation, table.columns.sampledAt]) {
+    assert.equal(time.format, 'dateTime')
+    assert.equal(time.timeZone, 'local')
+  }
+  for (const key of ['id', 'title', 'kind', 'state', 'unit', 'level', 'integration', 'capability', 'sampledAt']) {
+    assert(table.fields.includes(key))
+    assert.equal(table.columns[key].label, '@l10n:field.' + key)
+  }
+  assert(!table.fields.includes('asOf'))
+  const states = table.children.find(node => node.initialField === 'state')
+  assert.equal(states.visibleWhen, 'hidden')
+  assert.deepEqual(states.options, ['on', 'off', 'unknown', 'unavailable'])
+  assert.deepEqual(states.optionLabels, states.options.map(value => '@l10n:room.state.' + value))
+})
+
+test('Fixed mapping labels cover the host enums without exposing a way to edit capabilities', async () => {
+  const { default: connector } = await import('../component/connector/homeassistant.json', { with: { type: 'json' } })
+  const row = connector.operations.find(op => op.id === 'devices').output.properties.items.items
+  for (const key of ['integration', 'capability', 'kind']) {
+    const picker = table.children.find(node => node.initialField === key)
+    assert.equal(picker.type, 'picker')
+    assert.equal(picker.visibleWhen, 'hidden')
+    assert.equal(room.state.hidden, false)
+    assert.deepEqual(picker.options, row.properties[key].enum)
+    assert.deepEqual(picker.optionLabels, picker.options.map(value => '@l10n:room.' + key + '.' + value))
+    assert(!JSON.stringify(room.actions).includes('$state.' + picker.id))
+  }
+})
+
+test('Each confirmation shows the measured entity and level, including rounded preset results', () => {
+  const target = mapped.devices.items.find(row => row.id === 'light.desk')
+  const preset = mapped.devices.items.find(row => row.state === target.id)
+  assert.equal(preset.level, '40')
+  assert.equal(target.level, '39')
+  for (const action of room.actions) {
+    const receipt = room.layout.find(node => node.type === 'result' && node.action === action.id)
+    assert.equal(receipt.itemsKey, 'items')
+    assert.deepEqual(receipt.fields.map(field => target[field]), ['Desk', 'on', '39', 'light.desk'])
+    assert.equal(receipt.columns.level.label, '@l10n:room.measured')
+    assert.equal(receipt.title, '@l10n:verified')
+    assert(!JSON.stringify(receipt).includes('$state.'))
+  }
+})
