@@ -66,6 +66,13 @@ test('Dashboard is read-only and opens the corresponding room',()=>{
 test('All referenced UI strings are present in English and Simplified Chinese',()=>{
   const [en,zh]=['en','zh-Hans'].map(lang=>JSON.parse(read('locales/'+lang+'.json')))
   assert.deepEqual(Object.keys(zh).sort(),Object.keys(en).sort())
+  for(const locale of [en,zh]){
+    const room=locale['connector.homeassistant.resourceHint']
+    const history=locale['connector.homehistory.resourceHint']
+    assert.match(room,/\|light\.[a-z0-9_]+=[^|]+\|sensor\.[a-z0-9_]+=/)
+    assert.match(history,/sensor\.[a-z0-9_]+/)
+    assert.doesNotMatch(history,/[|=]/)
+  }
   for(const page of [...manifest.views,...manifest.widgets]){
     const content=read(page.entry)
     assert.equal(JSON.parse(content).presentationVersion,4)
