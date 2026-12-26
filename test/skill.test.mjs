@@ -46,3 +46,38 @@ test('Skill maps sensor units and read-only groups without attributing legacy de
     assert(skill.includes(phrase), phrase)
   }
 })
+
+test('Skill command table matches the light contract and the mapped 40% review', () => {
+  const light = operations.find(o => o.id === 'light')
+  const commands = [...skill.matchAll(/^\| `([a-z]+)` \| ([^|]+) \|$/gm)].map(([,cmd,value]) => [cmd,value])
+  assert.deepEqual(commands.map(([cmd]) => cmd), light.input.properties.command.enum)
+  const {type,minimum,maximum} = light.input.properties.brightness
+  for (const [cmd,value] of commands) {
+    assert.equal(value, cmd === 'brightness' ? type + ' ' + minimum + '–' + maximum : 'omit')
+  }
+  const match = skill.match(/把书房台灯调到 (\d+)%.*Set the study lamp to (\d+)%/)
+  assert(match)
+  assert.equal(match[1], match[2])
+  const {resource,version,items} = mapped.devices
+  const candidates = items.filter(r => r.integration === 'hue' && r.kind === 'light' && r.capability === 'dim')
+  assert.equal(candidates.length, 1)
+  const [before] = candidates
+  assert.equal(before.state, 'on')
+  const expected = {resource,version,id:before.id,command:'brightness',brightness:Number(match[1])}
+  const verified = cases.find(c => c.operation === 'light' && c.expect === 'accept' && c.input.resource === resource)
+  assert.deepEqual(verified.input, expected)
+  assert.equal(verified.output.status, 'verified')
+  assert.deepEqual(verified.output.items, [{...before,level:match[1]}])
+  assert(skill.includes('An unchanged ' + before.level + '% cannot confirm ' + match[1] + '%'))
+})
+
+test('Chat review remains independent of View controls and cannot propose a group or replay a write', () => {
+  const light = operations.find(o => o.id === 'light')
+  assert.deepEqual(Object.keys(light.input.properties).sort(), ['brightness','command','id','resource','version'])
+  for (const phrase of ['multiple routes', 'Never drop a mapping', 'Refuse groups, strip segments',
+    'ordinary switches', 'already on', 'separate power request', 'View controls only', 'host approval',
+    'single matching light', 'Never replay', 'Unconfirmed', '尚未确认', 'Device control remains unavailable']) {
+    assert(skill.includes(phrase), phrase)
+  }
+  assert.doesNotMatch(skill, /https?:\/\/|Bearer |\/api\//i)
+})

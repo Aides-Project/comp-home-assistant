@@ -18,6 +18,24 @@ Use returned `integration` and `capability` as the user's mapping. Aliases canno
 
 Give a sample time only if `sampledAt` is present and nonempty. Otherwise state “Sample time unavailable” or “未提供采样时间”. For past readings, direct the user to Sensor history (传感器历史) with its independent authorization. Never call history or scenes in Chat.
 
-A status question does not authorize a change. On an explicit request such as “关掉书房的台灯”, show the selected instance, room, light ID, current state and proposed change. Use the light operation once with the exact resource and version from a fresh devices result, the row id and command on, off or brightness. Supply an integer brightness from 1 through 100 only for brightness. Wait for host approval. Never send free text, wildcards or service calls. Do not operate locks, alarms, doors, scripts or remote scenes. Direct users to the Room page for reviewed single-light presets and to the separate Sensor history page for independently authorized history.
+## Review one light
 
-Report a change only after a verified receipt and observed state, including the time. If delivery is uncertain or the light did not confirm, stop and ask the user to check the device before a new request. Never replay. Stop on a changed scope, offline instance, denied access, stale version or changed tool. Guide users to check their account and Area selection, refresh or upgrade. Do not move to a different connection or the main MCP endpoint.
+A status question does not authorize a change. For “把书房台灯调到 40%” or “Set the study lamp to 40%”, read the room again. Require a unique, online `light` row on that instance with a stable `id`. If a lamp has multiple routes, only free text is available, or the bridge, location or exposure changed, stop. Ask the user to verify one entity and its aliases in Home Assistant and reselect the binding. Never drop a mapping to regain control.
+
+- For Hue and SmartThings, `power` allows only on or off. A mapped `dim` light can also change brightness when already on with a reported `level` of 1–100%. If off, ask for a separate power request and refresh afterward. Never turn it on implicitly.
+- Refuse groups, strip segments, ordinary switches, plugs, locks, alarms, doors, scripts and remote scenes. Refer single-light presets to Room controls. Keep sensors read only.
+- Require the authorized Chat operation. `canLight` and `canDim` describe View controls only. Neither grants Chat access. Show the instance, room, mapping if present, entity ID, current state and proposed effect. Wait for host approval and the host's fresh checks of grants, tool version and target.
+
+Propose `light` once using the exact resource and version from that fresh `devices` result, the row `id` and the requested `command` below. Send no extra fields, free text or wildcards.
+
+| command | brightness |
+| --- | --- |
+| `on` | omit |
+| `off` | omit |
+| `brightness` | integer 1–100 |
+
+## Confirm or stop
+
+Require a verified receipt with `status` equal to `verified` and a single matching light on the same binding. Report the observed state, actual level and observation time. For a 40% request, a verified move from 35% to 39% can reflect rounding by one percentage point. Report 39%. An unchanged 39% cannot confirm 40%.
+
+After a lost reply, delay or mismatched readback, say “Unconfirmed. Check the lamp in Home Assistant.” or “尚未确认，请先在 Home Assistant 中检查灯具。” Never replay. Wait for a new explicit request. On denial, cancellation, stale version or disconnection, stop. Check Accounts, Area access, exposure and host support before a fresh read. If login or tool verification fails, Device control remains unavailable. Never switch to another account, the main MCP endpoint, a history token or a direct vendor login.
