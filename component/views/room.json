@@ -15,6 +15,7 @@
   "state": {
     "hidden": false,
     "allowLight": false,
+    "allowDim": true,
     "allowScene": false,
     "brightness": 50
   },
@@ -207,6 +208,13 @@
         },
         {
           "type": "toggle",
+          "id": "allowDim",
+          "title": "@l10n:dim",
+          "initialField": "canDim",
+          "visibleWhen": "hidden"
+        },
+        {
+          "type": "toggle",
           "id": "allowScene",
           "title": "@l10n:gate.allowScene",
           "initialField": "canScene",
@@ -233,16 +241,22 @@
               ]
             },
             {
-              "type": "number",
-              "id": "brightness",
-              "integer": true,
-              "required": true,
-              "title": "@l10n:brightness"
-            },
-            {
-              "type": "button",
-              "title": "@l10n:dim",
-              "action": "dim"
+              "type": "stack",
+              "visibleWhen": "allowDim",
+              "children": [
+                {
+                  "type": "number",
+                  "id": "brightness",
+                  "integer": true,
+                  "required": true,
+                  "title": "@l10n:brightness"
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:dim",
+                  "action": "dim"
+                }
+              ]
             }
           ]
         },
