@@ -15,6 +15,7 @@
   "state": {
     "hidden": false,
     "allowLight": false,
+    "allowDim": true,
     "allowScene": false,
     "brightness": 50
   },
@@ -164,6 +165,10 @@
       ]
     },
     {
+      "type": "text",
+      "text": "@l10n:guide"
+    },
+    {
       "type": "table",
       "source": "devices",
       "title": "@l10n:devices",
@@ -173,7 +178,10 @@
         "unit",
         "level",
         "kind",
-        "id"
+        "id",
+        "integration",
+        "capability",
+        "sampledAt"
       ],
       "columns": {
         "title": {
@@ -195,14 +203,117 @@
         "id": {
           "label": "@l10n:field.id",
           "detail": true
+        },
+        "integration": {
+          "label": "@l10n:field.integration",
+          "detail": true
+        },
+        "capability": {
+          "label": "@l10n:field.capability",
+          "detail": true
+        },
+        "sampledAt": {
+          "label": "@l10n:field.sampledAt",
+          "detail": true,
+          "format": "dateTime",
+          "timeZone": "local"
         }
       },
       "children": [
+        {
+          "type": "picker",
+          "id": "stateLabel",
+          "title": "@l10n:field.state",
+          "initialField": "state",
+          "visibleWhen": "hidden",
+          "options": [
+            "on",
+            "off",
+            "unknown",
+            "unavailable"
+          ],
+          "optionLabels": [
+            "@l10n:room.state.on",
+            "@l10n:room.state.off",
+            "@l10n:room.state.unknown",
+            "@l10n:room.state.unavailable"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "kindLabel",
+          "title": "@l10n:field.kind",
+          "initialField": "kind",
+          "visibleWhen": "hidden",
+          "options": [
+            "light",
+            "sensor",
+            "scene",
+            "preset"
+          ],
+          "optionLabels": [
+            "@l10n:room.kind.light",
+            "@l10n:room.kind.sensor",
+            "@l10n:room.kind.scene",
+            "@l10n:room.kind.preset"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "capabilityLabel",
+          "title": "@l10n:field.capability",
+          "initialField": "capability",
+          "visibleWhen": "hidden",
+          "options": [
+            "power",
+            "dim",
+            "temperature",
+            "illuminance",
+            "humidity",
+            "group",
+            "read",
+            "preset"
+          ],
+          "optionLabels": [
+            "@l10n:room.capability.power",
+            "@l10n:room.capability.dim",
+            "@l10n:room.capability.temperature",
+            "@l10n:room.capability.illuminance",
+            "@l10n:room.capability.humidity",
+            "@l10n:room.capability.group",
+            "@l10n:room.capability.read",
+            "@l10n:room.capability.preset"
+          ]
+        },
+        {
+          "type": "picker",
+          "id": "integrationLabel",
+          "title": "@l10n:field.integration",
+          "initialField": "integration",
+          "visibleWhen": "hidden",
+          "options": [
+            "hue",
+            "smartthings",
+            "homeassistant"
+          ],
+          "optionLabels": [
+            "@l10n:room.integration.hue",
+            "@l10n:room.integration.smartthings",
+            "@l10n:room.integration.homeassistant"
+          ]
+        },
         {
           "type": "toggle",
           "id": "allowLight",
           "title": "@l10n:gate.allowLight",
           "initialField": "canLight",
+          "visibleWhen": "hidden"
+        },
+        {
+          "type": "toggle",
+          "id": "allowDim",
+          "title": "@l10n:room.allowDim",
+          "initialField": "canDim",
           "visibleWhen": "hidden"
         },
         {
@@ -233,16 +344,22 @@
               ]
             },
             {
-              "type": "number",
-              "id": "brightness",
-              "integer": true,
-              "required": true,
-              "title": "@l10n:brightness"
-            },
-            {
-              "type": "button",
-              "title": "@l10n:dim",
-              "action": "dim"
+              "type": "stack",
+              "visibleWhen": "allowDim",
+              "children": [
+                {
+                  "type": "number",
+                  "id": "brightness",
+                  "integer": true,
+                  "required": true,
+                  "title": "@l10n:brightness"
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:dim",
+                  "action": "dim"
+                }
+              ]
             }
           ]
         },
@@ -278,11 +395,10 @@
           "label": "@l10n:field.state"
         },
         "level": {
-          "label": "@l10n:field.level"
+          "label": "@l10n:room.measured"
         },
         "id": {
-          "label": "@l10n:field.id",
-          "detail": true
+          "label": "@l10n:field.id"
         }
       }
     },
@@ -305,11 +421,10 @@
           "label": "@l10n:field.state"
         },
         "level": {
-          "label": "@l10n:field.level"
+          "label": "@l10n:room.measured"
         },
         "id": {
-          "label": "@l10n:field.id",
-          "detail": true
+          "label": "@l10n:field.id"
         }
       }
     },
@@ -332,11 +447,10 @@
           "label": "@l10n:field.state"
         },
         "level": {
-          "label": "@l10n:field.level"
+          "label": "@l10n:room.measured"
         },
         "id": {
-          "label": "@l10n:field.id",
-          "detail": true
+          "label": "@l10n:field.id"
         }
       }
     },
@@ -359,17 +473,20 @@
           "label": "@l10n:field.state"
         },
         "level": {
-          "label": "@l10n:field.level"
+          "label": "@l10n:room.measured"
         },
         "id": {
-          "label": "@l10n:field.id",
-          "detail": true
+          "label": "@l10n:field.id"
         }
       }
     },
     {
       "type": "text",
-      "text": "@l10n:guide"
+      "text": "@l10n:room.dimming"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:room.confirmation"
     },
     {
       "type": "text",
