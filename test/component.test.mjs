@@ -79,3 +79,33 @@ test('All referenced UI strings are present in English and Simplified Chinese',(
     for(const [,key] of content.matchAll(/@l10n:([\w.-]+)/g)) assert(en[key]?.trim()&&zh[key]?.trim(),key)
   }
 })
+
+test('Mapping details are optional outputs. A caller cannot assert capabilities',()=>{
+  const mapped=JSON.parse(readFileSync(new URL('fixtures/mapped.json',import.meta.url),'utf8')).devices
+  const old=JSON.parse(readFileSync(new URL('fixtures/room.json',import.meta.url),'utf8')).devices
+  assert.equal(manifest.id,'home-assistant')
+  assert.equal(manifest.version,'1.1.0')
+  for(const op of definitions[0].operations){
+    const row=op.output.properties.items.items
+    for(const key of ['integration','capability','sampledAt','canDim']){
+      assert(row.properties[key])
+      assert(!row.required.includes(key))
+      assert(!op.input.properties[key])
+      assert(old.items.every(item=>!(key in item)))
+    }
+    assert.deepEqual(row.properties.integration.enum,['hue','smartthings','homeassistant'])
+    assert(!row.properties.capability.enum.includes('segment'))
+    assert.equal(row.additionalProperties,false)
+  }
+  for(const item of mapped.items){
+    assert(mapped.resource.includes('|'+item.id+'='+item.title))
+    if(item.integration!=='homeassistant'){
+      assert(mapped.resource.includes(item.title+'@'+item.integration+'.'+item.capability))
+    }
+    if(item.capability==='group'||item.state==='unavailable'||item.kind==='sensor'){
+      assert(!item.canLight&&!item.canScene&&!item.canDim)
+    }
+    if(item.canDim) assert(item.canLight&&item.state==='on'&&Number(item.level)>0)
+    assert.equal(item.sampledAt,'')
+  }
+})

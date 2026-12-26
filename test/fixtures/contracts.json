@@ -339,5 +339,325 @@
       "filter_entity_id": "sensor.other"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "ok",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "39",
+          "integration": "hue",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": true,
+          "canScene": false
+        },
+        {
+          "id": "sensor.lux",
+          "title": "Daylight",
+          "kind": "sensor",
+          "state": "134.5",
+          "unit": "lx",
+          "level": "",
+          "integration": "hue",
+          "capability": "illuminance",
+          "sampledAt": "",
+          "canLight": false,
+          "canDim": false,
+          "canScene": false
+        },
+        {
+          "id": "sensor.air",
+          "title": "Air",
+          "kind": "sensor",
+          "state": "49",
+          "unit": "%",
+          "level": "",
+          "integration": "smartthings",
+          "capability": "humidity",
+          "sampledAt": "",
+          "canLight": false,
+          "canDim": false,
+          "canScene": false
+        },
+        {
+          "id": "light.floor",
+          "title": "Floor",
+          "kind": "light",
+          "state": "off",
+          "unit": "",
+          "level": "",
+          "integration": "smartthings",
+          "capability": "power",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": false,
+          "canScene": false
+        },
+        {
+          "id": "light.room",
+          "title": "Room",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "60",
+          "integration": "hue",
+          "capability": "group",
+          "sampledAt": "",
+          "canLight": false,
+          "canDim": false,
+          "canScene": false
+        },
+        {
+          "id": "light.bed",
+          "title": "Bed",
+          "kind": "light",
+          "state": "unavailable",
+          "unit": "",
+          "level": "",
+          "integration": "smartthings",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": false,
+          "canDim": false,
+          "canScene": false
+        },
+        {
+          "id": "preset.focus",
+          "title": "Focus",
+          "kind": "preset",
+          "state": "light.desk",
+          "unit": "%",
+          "level": "40",
+          "integration": "homeassistant",
+          "capability": "preset",
+          "sampledAt": "",
+          "canLight": false,
+          "canDim": false,
+          "canScene": true
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "ok",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "39",
+          "integration": "hue",
+          "capability": "segment",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": true,
+          "canScene": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "ok",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "39",
+          "integration": "other",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": true,
+          "canScene": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "ok",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "39",
+          "integration": "hue",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": "yes",
+          "canScene": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "ok",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "39",
+          "integration": "hue",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": true,
+          "canScene": false,
+          "members": [
+            "light.unknown"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "light.desk",
+      "command": "brightness",
+      "brightness": 40
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Demo apartment",
+      "room": "Study",
+      "asOf": "2026-12-26T08:00:00Z",
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "verified",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "40",
+          "integration": "hue",
+          "capability": "dim",
+          "sampledAt": "",
+          "canLight": true,
+          "canDim": true,
+          "canScene": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "light.desk",
+      "command": "brightness",
+      "brightness": 40,
+      "integration": "hue"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "light.desk",
+      "command": "brightness",
+      "brightness": 40,
+      "canDim": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "widget",
+    "input": {
+      "resource": "Study|light.desk=Desk@hue.dim|sensor.lux=Daylight@hue.illuminance|sensor.air=Air@smartthings.humidity|light.floor=Floor@smartthings.power|light.room=Room@hue.group|light.bed=Bed@smartthings.dim|preset.focus=Focus>light.desk@40",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "light.desk",
+      "command": "brightness",
+      "brightness": 40
+    },
+    "expect": "deny"
   }
 ]

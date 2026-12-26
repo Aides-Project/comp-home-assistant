@@ -101,6 +101,34 @@
                 },
                 "canScene": {
                   "type": "boolean"
+                },
+                "integration": {
+                  "type": "string",
+                  "enum": [
+                    "hue",
+                    "smartthings",
+                    "homeassistant"
+                  ]
+                },
+                "capability": {
+                  "type": "string",
+                  "enum": [
+                    "power",
+                    "dim",
+                    "temperature",
+                    "illuminance",
+                    "humidity",
+                    "group",
+                    "read",
+                    "preset"
+                  ]
+                },
+                "sampledAt": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "canDim": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -267,6 +295,34 @@
                 },
                 "canScene": {
                   "type": "boolean"
+                },
+                "integration": {
+                  "type": "string",
+                  "enum": [
+                    "hue",
+                    "smartthings",
+                    "homeassistant"
+                  ]
+                },
+                "capability": {
+                  "type": "string",
+                  "enum": [
+                    "power",
+                    "dim",
+                    "temperature",
+                    "illuminance",
+                    "humidity",
+                    "group",
+                    "read",
+                    "preset"
+                  ]
+                },
+                "sampledAt": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "canDim": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -429,6 +485,34 @@
                   "type": "boolean"
                 },
                 "canScene": {
+                  "type": "boolean"
+                },
+                "integration": {
+                  "type": "string",
+                  "enum": [
+                    "hue",
+                    "smartthings",
+                    "homeassistant"
+                  ]
+                },
+                "capability": {
+                  "type": "string",
+                  "enum": [
+                    "power",
+                    "dim",
+                    "temperature",
+                    "illuminance",
+                    "humidity",
+                    "group",
+                    "read",
+                    "preset"
+                  ]
+                },
+                "sampledAt": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "canDim": {
                   "type": "boolean"
                 }
               },
