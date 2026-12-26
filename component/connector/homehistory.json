@@ -1,0 +1,135 @@
+{
+  "connections": [
+    {
+      "id": "homehistory",
+      "origin": "https://homehistory.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "selection",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "history",
+      "name": "Read selected sensor history",
+      "aliases": [
+        "读取已选传感器历史"
+      ],
+      "description": "Read bounded REST history for one authorized sensor with its own connection. Missing intervals are gaps.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "hours": {
+            "type": "string",
+            "enum": [
+              "1",
+              "6",
+              "24",
+              "72"
+            ]
+          }
+        },
+        "required": [
+          "hours"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "sensor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "removed",
+              "disabled",
+              "gaps"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sample": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "start",
+                "label",
+                "sample",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          }
+        },
+        "required": [
+          "source",
+          "sensor",
+          "status",
+          "asOf",
+          "unit",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "homehistory",
+      "resources": [
+        "selection"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "homehistory"
+        }
+      }
+    }
+  ]
+}

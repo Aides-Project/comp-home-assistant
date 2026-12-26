@@ -1,12 +1,67 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
-  "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
+  "description": "View recorded readings and gaps for one Home Assistant sensor over the past 1, 6, 24 or 72 hours.",
   "license": "MIT",
+  "keywords": [
+    "sensor history",
+    "Recorder",
+    "missing readings",
+    "智能家居",
+    "传感器历史",
+    "缺测时段"
+  ],
+  "connectors": [
+    {
+      "id": "homehistory",
+      "name": "Home Assistant history",
+      "entry": "connector/homehistory.json"
+    },
+    {
+      "id": "homeassistant",
+      "name": "Home Assistant devices (unavailable)",
+      "entry": "connector/homeassistant.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "home",
+      "name": "Check a room (unavailable)",
+      "entry": "skills/home/SKILL.md",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "history",
+      "name": "Sensor history",
+      "entry": "views/history.json",
+      "requires": [
+        "connector:homehistory"
+      ]
+    },
+    {
+      "id": "room",
+      "name": "Room controls (unavailable)",
+      "entry": "views/room.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "roomstatus",
+      "name": "Room status (unavailable)",
+      "entry": "widgets/roomstatus.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    }
   ]
 }
