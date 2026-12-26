@@ -14,11 +14,11 @@
   "operations": [
     {
       "id": "devices",
-      "name": "Read selected room",
+      "name": "Read selected room (unavailable)",
       "aliases": [
-        "查看已选房间"
+        "查看已选房间（暂不可用）"
       ],
-      "description": "Read only the selected devices in one room. Select a resource if several are granted.",
+      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Read only the selected devices in one room. Select a resource if several are granted.",
       "input": {
         "type": "object",
         "properties": {
@@ -182,11 +182,11 @@
     },
     {
       "id": "light",
-      "name": "Review one light change",
+      "name": "Review one light change (unavailable)",
       "aliases": [
-        "核对单灯更改"
+        "核对单灯更改（暂不可用）"
       ],
-      "description": "Recheck a selected light and the current room version before changing power or brightness. Never retry an unknown result.",
+      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Recheck a selected light and the current room version before changing power or brightness. Never retry an unknown result.",
       "input": {
         "type": "object",
         "properties": {
@@ -375,11 +375,11 @@
     },
     {
       "id": "scene",
-      "name": "Review lighting preset",
+      "name": "Review lighting preset (unavailable)",
       "aliases": [
-        "核对灯光预设"
+        "核对灯光预设（暂不可用）"
       ],
-      "description": "Apply the exact single-light percentage in a reviewed room preset. Remote scenes cannot run.",
+      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Apply the exact single-light percentage in a reviewed room preset. Remote scenes cannot run.",
       "input": {
         "type": "object",
         "properties": {
