@@ -103,6 +103,10 @@
       ]
     },
     {
+      "type": "text",
+      "text": "@l10n:about"
+    },
+    {
       "type": "list",
       "source": "devices",
       "title": "@l10n:devices",
@@ -110,7 +114,9 @@
         "title",
         "state",
         "unit",
-        "level"
+        "level",
+        "id",
+        "kind"
       ],
       "columns": {
         "title": {
@@ -124,6 +130,14 @@
         },
         "level": {
           "label": "@l10n:field.level"
+        },
+        "id": {
+          "label": "@l10n:field.id",
+          "detail": true
+        },
+        "kind": {
+          "label": "@l10n:field.kind",
+          "detail": true
         }
       }
     }
