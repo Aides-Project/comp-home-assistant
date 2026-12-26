@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Check room sensors, review individual light changes and explore Home Assistant history.",
+  "license": "MIT",
+  "keywords": [
+    "home automation",
+    "light",
+    "humidity",
+    "temperature",
+    "energy",
+    "智能家居",
+    "书房",
+    "灯光",
+    "温湿度",
+    "用电量"
+  ],
+  "connectors": [
+    {
+      "id": "homeassistant",
+      "name": "Home Assistant devices",
+      "entry": "connector/homeassistant.json"
+    },
+    {
+      "id": "homehistory",
+      "name": "Home Assistant history",
+      "entry": "connector/homehistory.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "home",
+      "name": "Check a room",
+      "entry": "skills/home/SKILL.md",
+      "requires": [
+        "connector:homeassistant"
+      ],
+      "aliases": [
+        "查看家中设备",
+        "检查书房灯光",
+        "调整灯光亮度",
+        "查询房间温湿度"
+      ],
+      "examples": [
+        "Which study lights are still on?",
+        "书房还有哪盏灯亮着？",
+        "把书房的台灯调到 60%。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "room",
+      "name": "Room controls",
+      "entry": "views/room.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Sensor history",
+      "entry": "views/history.json",
+      "requires": [
+        "connector:homehistory"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "roomstatus",
+      "name": "Room status",
+      "entry": "widgets/roomstatus.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "devices": {
+    "source": "Test apartment",
+    "room": "Study",
+    "asOf": "2026-12-15T10:00:00Z",
+    "resource": "Study|light.desk=Desk|sensor.study=Temperature|sensor.humidity=Humidity|sensor.energy=Energy|preset.focus=Focus>light.desk@70|scene.read=Reading",
+    "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "ok",
+    "items": [
+      {
+        "id": "light.desk",
+        "title": "Desk",
+        "kind": "light",
+        "state": "on",
+        "unit": "",
+        "level": "40",
+        "canLight": true,
+        "canScene": false
+      },
+      {
+        "id": "sensor.study",
+        "title": "Temperature",
+        "kind": "sensor",
+        "state": "21.5",
+        "unit": "°C",
+        "level": "",
+        "canLight": false,
+        "canScene": false
+      },
+      {
+        "id": "sensor.humidity",
+        "title": "Humidity",
+        "kind": "sensor",
+        "state": "45",
+        "unit": "%",
+        "level": "",
+        "canLight": false,
+        "canScene": false
+      },
+      {
+        "id": "sensor.energy",
+        "title": "Energy",
+        "kind": "sensor",
+        "state": "3.1",
+        "unit": "kWh",
+        "level": "",
+        "canLight": false,
+        "canScene": false
+      },
+      {
+        "id": "preset.focus",
+        "title": "Focus",
+        "kind": "preset",
+        "state": "light.desk",
+        "unit": "%",
+        "level": "70",
+        "canLight": false,
+        "canScene": true
+      },
+      {
+        "id": "scene.read",
+        "title": "Reading",
+        "kind": "scene",
+        "state": "Home Assistant",
+        "unit": "",
+        "level": "",
+        "canLight": false,
+        "canScene": false
+      }
+    ]
+  }
+}

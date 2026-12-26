@@ -1,0 +1,208 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.history.name",
+  "accessibility": "@l10n:history.help",
+  "emptyState": "@l10n:history.empty",
+  "errorState": "@l10n:history.error",
+  "state": {
+    "hours": "6"
+  },
+  "dataSources": [
+    {
+      "id": "history",
+      "name": "@l10n:view.history.name",
+      "input": {
+        "hours": "$state.hours"
+      },
+      "operation": "history"
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:history.access"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "source": "history",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.sensor"
+        },
+        {
+          "type": "text",
+          "source": "history",
+          "fields": [
+            "sensor"
+          ],
+          "columns": {
+            "sensor": {
+              "label": "@l10n:field.sensor"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.unit"
+        },
+        {
+          "type": "text",
+          "source": "history",
+          "fields": [
+            "unit"
+          ],
+          "columns": {
+            "unit": {
+              "label": "@l10n:field.unit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "history",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "history",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "segmented",
+      "id": "hours",
+      "title": "@l10n:window",
+      "options": [
+        "1",
+        "6",
+        "24",
+        "72"
+      ],
+      "optionLabels": [
+        "@l10n:hour.1",
+        "@l10n:hour.6",
+        "@l10n:hour.24",
+        "@l10n:hour.72"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:history.states"
+    },
+    {
+      "type": "chart",
+      "title": "@l10n:trend",
+      "source": "history",
+      "fields": [
+        "label",
+        "value"
+      ],
+      "columns": {
+        "label": {
+          "label": "@l10n:field.label"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:history.note"
+    },
+    {
+      "type": "table",
+      "title": "@l10n:measurements",
+      "source": "history",
+      "fields": [
+        "start",
+        "value",
+        "unit",
+        "sample"
+      ],
+      "columns": {
+        "start": {
+          "label": "@l10n:field.start",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        },
+        "sample": {
+          "label": "@l10n:field.sample",
+          "detail": true
+        }
+      }
+    }
+  ]
+}
