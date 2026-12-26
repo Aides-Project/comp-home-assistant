@@ -1,0 +1,131 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "dataSources": [
+    {
+      "id": "devices",
+      "name": "@l10n:devices",
+      "input": {},
+      "operation": "devices"
+    }
+  ],
+  "title": "@l10n:widget.roomstatus.name",
+  "accessibility": "@l10n:widget.help",
+  "state": {},
+  "actions": [],
+  "target": "room",
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "source": "devices",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.room"
+        },
+        {
+          "type": "text",
+          "source": "devices",
+          "fields": [
+            "room"
+          ],
+          "columns": {
+            "room": {
+              "label": "@l10n:field.room"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "devices",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "devices",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "devices",
+      "title": "@l10n:devices",
+      "fields": [
+        "title",
+        "state",
+        "unit",
+        "level"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "state": {
+          "label": "@l10n:field.state"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        },
+        "level": {
+          "label": "@l10n:field.level"
+        }
+      }
+    }
+  ]
+}

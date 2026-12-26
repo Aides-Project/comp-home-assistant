@@ -1,0 +1,343 @@
+[
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "source": "Home",
+      "room": "Study",
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "ok",
+      "asOf": "2026-12-15T10:00:00Z",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "40",
+          "canLight": true,
+          "canScene": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "agent",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "view",
+    "input": {
+      "url": "https://wrong.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "devices",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "source": "Home",
+      "room": "Study",
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "ok",
+      "asOf": "2026-12-15T10:00:00Z",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "on",
+          "unit": "",
+          "level": "40",
+          "canLight": true,
+          "canScene": false
+        }
+      ],
+      "token": "fixture"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off"
+    },
+    "output": {
+      "source": "Home",
+      "room": "Study",
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "verified",
+      "asOf": "2026-12-15T10:00:00Z",
+      "items": [
+        {
+          "id": "light.desk",
+          "title": "Desk",
+          "kind": "light",
+          "state": "off",
+          "unit": "",
+          "level": "",
+          "canLight": true,
+          "canScene": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "agent",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "brightness",
+      "brightness": 70
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "script",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "automation",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "widget",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "toggle"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "old",
+      "command": "off"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off",
+      "service": "lock.unlock"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off",
+      "brightness": 101
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "light",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "light.desk",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "command": "off",
+      "brightness": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "scene",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "preset.focus",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "target": "light.desk",
+      "percent": "70"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "scene",
+    "caller": "agent",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "preset.focus",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "target": "light.desk",
+      "percent": "70"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homeassistant",
+    "operation": "scene",
+    "caller": "view",
+    "input": {
+      "resource": "Study|light.desk=Desk|preset.focus=Focus>light.desk@70",
+      "id": "preset.focus",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "target": "light.desk",
+      "percent": "70",
+      "script": "open"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "hours": "6"
+    },
+    "output": {
+      "source": "Home",
+      "sensor": "sensor.study",
+      "status": "gaps",
+      "asOf": "2026-12-15T10:00:00Z",
+      "unit": "°C",
+      "items": [
+        {
+          "start": "2026-12-15T10:00:00Z",
+          "sample": "—",
+          "label": "10:00 —",
+          "unit": "°C"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "agent",
+    "input": {
+      "hours": "6"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "automation",
+    "input": {
+      "hours": "6"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "widget",
+    "input": {
+      "hours": "6"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "hours": "720"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "homehistory",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "hours": "1",
+      "filter_entity_id": "sensor.other"
+    },
+    "expect": "deny"
+  }
+]
