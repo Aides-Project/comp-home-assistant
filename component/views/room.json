@@ -69,6 +69,10 @@
   ],
   "layout": [
     {
+      "type": "text",
+      "text": "@l10n:setup"
+    },
+    {
       "type": "binding",
       "title": "@l10n:binding"
     },
@@ -491,10 +495,6 @@
     {
       "type": "text",
       "text": "@l10n:about"
-    },
-    {
-      "type": "text",
-      "text": "@l10n:setup"
     }
   ]
 }

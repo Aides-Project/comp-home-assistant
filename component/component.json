@@ -4,62 +4,39 @@
   "name": "Home Assistant",
   "version": "1.1.0",
   "minAidesVersion": "0.8.3",
-  "description": "Check room sensors, review individual light changes and explore Home Assistant history.",
+  "description": "View recorded readings and gaps for one Home Assistant sensor over the past 1, 6, 24 or 72 hours.",
   "license": "MIT",
   "keywords": [
-    "home automation",
-    "light",
-    "Philips Hue",
-    "SmartThings",
-    "energy",
+    "sensor history",
+    "Recorder",
+    "missing readings",
     "智能家居",
-    "书房",
-    "灯光",
-    "温湿度",
-    "用电量"
+    "传感器历史",
+    "缺测时段"
   ],
   "connectors": [
-    {
-      "id": "homeassistant",
-      "name": "Home Assistant devices",
-      "entry": "connector/homeassistant.json"
-    },
     {
       "id": "homehistory",
       "name": "Home Assistant history",
       "entry": "connector/homehistory.json"
+    },
+    {
+      "id": "homeassistant",
+      "name": "Home Assistant devices (unavailable)",
+      "entry": "connector/homeassistant.json"
     }
   ],
   "skills": [
     {
       "id": "home",
-      "name": "Check a room",
+      "name": "Check a room (unavailable)",
       "entry": "skills/home/SKILL.md",
       "requires": [
         "connector:homeassistant"
-      ],
-      "aliases": [
-        "查看家中设备",
-        "检查书房灯光",
-        "调整灯光亮度",
-        "查询房间温湿度"
-      ],
-      "examples": [
-        "Which study lights are still on?",
-        "书房还有哪盏灯亮着？",
-        "把书房的台灯调到 60%。"
       ]
     }
   ],
   "views": [
-    {
-      "id": "room",
-      "name": "Room controls",
-      "entry": "views/room.json",
-      "requires": [
-        "connector:homeassistant"
-      ]
-    },
     {
       "id": "history",
       "name": "Sensor history",
@@ -67,12 +44,20 @@
       "requires": [
         "connector:homehistory"
       ]
+    },
+    {
+      "id": "room",
+      "name": "Room controls (unavailable)",
+      "entry": "views/room.json",
+      "requires": [
+        "connector:homeassistant"
+      ]
     }
   ],
   "widgets": [
     {
       "id": "roomstatus",
-      "name": "Room status",
+      "name": "Room status (unavailable)",
       "entry": "widgets/roomstatus.json",
       "requires": [
         "connector:homeassistant"
