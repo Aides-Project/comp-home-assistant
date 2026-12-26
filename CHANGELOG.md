@@ -6,8 +6,8 @@
 
 ### Added
 
-- Select Hue lamps, temperature and illuminance sensors or SmartThings lamps, temperature and humidity sensors through the existing Home Assistant connection. Match each selected entity with its exact voice aliases and mapping.
-- Check the reported brightness and sensor units. Use the separate history grant for timestamped readings.
+- Check timestamped readings for one sensor through the independent, read-only history connection.
+- Add Hue and SmartThings mapping checks for a future approved device connection. Room status and light controls remain unavailable pending identity and tool verification.
 
 ### Security
 
