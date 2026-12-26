@@ -155,3 +155,13 @@ test('0.8.3 discovery leads with read-only history and marks device entries unav
     assert(labels.setup.includes(labels['view.history.name']))
   }
 })
+
+test('Shared table filters also describe time intervals in Sensor history',()=>{
+  for(const lang of ['en','zh-Hans']){
+    const labels=JSON.parse(read('locales/'+lang+'.json'))
+    for(const key of ['ui.filter','ui.no_results']){
+      assert(labels[key]?.trim())
+      assert.doesNotMatch(labels[key],/devices?|room|设备|房间/i)
+    }
+  }
+})
