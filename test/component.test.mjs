@@ -111,7 +111,7 @@ test('Mapping details are optional outputs. A caller cannot assert capabilities'
   }
 })
 
-test('0.8.3 discovery leads with read-only history and marks device entries unavailable',()=>{
+test('Discovery leads with read-only history and marks device entries unavailable',()=>{
   const [history,room]=manifest.views
   const [widget]=manifest.widgets
   const [skill]=manifest.skills
@@ -124,11 +124,11 @@ test('0.8.3 discovery leads with read-only history and marks device entries unav
   assert.doesNotMatch(manifest.keywords.join(' '),/light|hue|smartthings|room|灯|房间/i)
   assert(!skill.aliases?.length && !skill.examples?.length)
   const instructions=read(skill.entry)
-  assert.match(instructions,/^description: .*unavailable in Aides 0\.8\.3/m)
+  assert.match(instructions,/^description: .*currently unavailable\./m)
   assert.match(instructions.split('## Check one room')[0],/stop before any device request/)
   for(const op of deviceConnector.operations){
     assert.match(op.name,/\(unavailable\)$/)
-    assert.match(op.description,/^Unavailable in Aides 0\.8\.3/)
+    assert.match(op.description,/^Unavailable until device sign-in is verified\./)
     assert(op.aliases.every(alias=>alias.endsWith('（暂不可用）')))
   }
   for(const lang of ['en','zh-Hans']){
@@ -148,7 +148,7 @@ test('0.8.3 discovery leads with read-only history and marks device entries unav
     for(const item of [room,widget]){
       const page=JSON.parse(read(item.entry))
       for(const ref of [page.accessibility,page.emptyState,page.errorState]){
-        assert.match(labels[ref.slice('@l10n:'.length)],en?/unavailable in Aides 0\.8\.3/:/Aides 0\.8\.3 暂不支持/)
+        assert.match(labels[ref.slice('@l10n:'.length)],en?/currently unavailable\./:/Aides 暂不支持/)
       }
     }
     assert.equal(JSON.parse(read(room.entry)).layout[0].text,'@l10n:setup')

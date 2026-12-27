@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Room status in three sizes using a sample study. No device requests or additional grants are needed for the preview. Live room readings and controls remain unavailable.
+
+### Upgrade
+
+- This package requires Aides 0.8.6 or later on both ends. Keep the previous package on older hosts. Existing device and history permissions stay separate.
+
 ## 1.1.0
 
 ### Added

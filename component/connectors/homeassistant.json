@@ -18,7 +18,7 @@
       "aliases": [
         "查看已选房间（暂不可用）"
       ],
-      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Read only the selected devices in one room. Select a resource if several are granted.",
+      "description": "Unavailable until device sign-in is verified. Read only the selected devices in one room. Select a resource if several are granted.",
       "input": {
         "type": "object",
         "properties": {
@@ -186,7 +186,7 @@
       "aliases": [
         "核对单灯更改（暂不可用）"
       ],
-      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Recheck a selected light and the current room version before changing power or brightness. Never retry an unknown result.",
+      "description": "Unavailable until device sign-in is verified. Recheck a selected light and the current room version before changing power or brightness. Never retry an unknown result.",
       "input": {
         "type": "object",
         "properties": {
@@ -379,7 +379,7 @@
       "aliases": [
         "核对灯光预设（暂不可用）"
       ],
-      "description": "Unavailable in Aides 0.8.3. Requires verified device sign-in. Apply the exact single-light percentage in a reviewed room preset. Remote scenes cannot run.",
+      "description": "Unavailable until device sign-in is verified. Apply the exact single-light percentage in a reviewed room preset. Remote scenes cannot run.",
       "input": {
         "type": "object",
         "properties": {

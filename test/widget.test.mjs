@@ -117,3 +117,29 @@ for (const [lang, strings] of [['en',en],['zh-Hans',zh]]) {
     assert.match(strings['widget.roomGuide'], cn ? /标题/ : /title/)
   })
 }
+
+test('Room status preview keeps units and localized light state at each size without live data', () => {
+  const {widgetPresentation: preview, ...live} = widget
+  assert.equal(widget.size, 'medium')
+  assert.equal(preview.version, 1)
+  assert.deepEqual(preview.variants, {
+    small: {maxRows: 1}, medium: {maxRows: 3}, large: {maxRows: 6}
+  })
+  assert.doesNotMatch(JSON.stringify(live), /widget\.roomstatus\.sample\./)
+  for (const [language, strings] of [['en', en], ['zh-Hans', zh]]) {
+    const rows = preview.sample.rows.map(row => {
+      assert.deepEqual(Object.keys(row).sort(), ['title', 'value'])
+      return [row.title, row.value].map(key => {
+        assert.match(key, /^@l10n:widget\.roomstatus\.sample\./)
+        return strings[key.slice('@l10n:'.length)]
+      })
+    })
+    const titles = language === 'en' ? ['Study temp.', 'Humidity', 'Desk lamp', 'Illuminance']
+      : ['书房温度', '湿度', '书桌台灯', '照度']
+    const values = ['22.5 °C', '48%', strings['room.state.on'], '320 lx']
+    for (const [size, count] of [['small',1], ['medium',3], ['large',4]]) {
+      assert.deepEqual(rows.slice(0, preview.variants[size].maxRows),
+        titles.slice(0, count).map((title, i) => [title, values[i]]))
+    }
+  }
+})

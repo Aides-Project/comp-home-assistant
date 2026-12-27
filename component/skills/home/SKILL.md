@@ -1,9 +1,9 @@
 ---
 name: home
-description: Room checks and light controls are unavailable in Aides 0.8.3. Open Sensor history for recorded readings.
+description: Room checks and light controls are currently unavailable. Open Sensor history for recorded readings.
 ---
 
-Reply in the user's language. Room checks and light controls are unavailable in Aides 0.8.3. On this version, stop before any device request. The entry is labelled “Room controls (unavailable)” or “房间设备（暂不可用）”. Explain that the independent Sensor history (传感器历史) view can show recorded readings only. Never request a token or use the history connection in Chat.
+Reply in the user's language. Room checks and light controls are currently unavailable. On this version, stop before any device request. The entry is labelled “Room controls (unavailable)” or “房间设备（暂不可用）”. Explain that the independent Sensor history (传感器历史) view can show recorded readings only. Never request a token or use the history connection in Chat.
 
 The following instructions apply only on a host that explicitly supports verified device sign-in and has granted this Skill access to that connection.
 

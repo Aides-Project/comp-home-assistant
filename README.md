@@ -12,6 +12,8 @@ Check the last 1, 6, 24 or 72 hours of readings from one Home Assistant sensor. 
 
 - **Sensor history** plots one selected sensor over 1, 6, 24 or 72 hours. Each of 24 intervals shows its last reported value. A dash marks an interval with no sample or a reported outage. The chart uses UTC. The table includes the interval start in local time and the sample time in UTC.
 
+- **Room status preview** shows a sample study in three sizes. Small shows the temperature. Medium adds humidity and the desk lamp state. Large also shows illuminance. The preview works offline and never reads your devices. Live room readings remain unavailable.
+
 ### Device control only after approval
 
 - **Room controls (unavailable)** shows the selected home, room, observation time, lamp state, brightness when reported, and readings with units. Supported sensors measure temperature, humidity, illuminance, energy or power. The time is when the workspace host read the room. The Assist snapshot does not report when each reading changed.
@@ -59,7 +61,7 @@ Choose a single real HA light for on/off (`@smartthings.power`) or a dimmable la
 
 ## Requirements
 
-Use Aides 0.8.6 or later with ecosystem services capability 2 on both client and workspace host. The reviewed Device control descriptors target Home Assistant Core 2026.12.3. This integration requires a configured instance, a permitted user and working network access. It does not purchase cloud hosting or remote access. Your provider may charge for those services. Instance policies and rate limits apply. Wait after rate limiting and shorten dense history requests.
+Use Aides 0.8.6 or later with ecosystem services capability 2 and `widgetPresentation:1` on both client and workspace host. The reviewed Device control descriptors target Home Assistant Core 2026.12.3. This integration requires a configured instance, a permitted user and working network access. It does not purchase cloud hosting or remote access. Your provider may charge for those services. Instance policies and rate limits apply. Wait after rate limiting and shorten dense history requests.
 
 ## Permissions
 
@@ -75,7 +77,7 @@ Version 1.1.0 preserves unmarked room bindings, history and disabled operations.
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Test with an isolated host. Only component/ enters the archive.
+Use Node.js 24.12 or later. For this unreleased source, set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a local tools checkout supporting `connectors/` and `widgetPresentation:1`. The workflow still uses the [previous tools revision](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Test with an isolated host. Only component/ enters the archive.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect component

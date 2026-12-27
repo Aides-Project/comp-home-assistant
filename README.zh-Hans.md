@@ -12,6 +12,8 @@
 
 - “传感器历史”显示一个传感器最近 1、6、24 或 72 小时的趋势。图表分成 24 个等长时段，显示各时段最后读数。无采样或发生断流的时段用长横线表示。图表按 UTC 标时，表格列出本地时段开始时间和 UTC 采样时间。
 
+- “房间状态”小组件可以离线预览虚构的书房。小号显示温度，中号增加湿度和台灯状态，大号还显示照度。预览不会读取设备，实时房间读数仍暂不可用。
+
 ### 仅在设备控制获准后使用
 
 - “房间设备（暂不可用）”显示实例、房间、读取时间、灯光状态和带单位的温度、湿度、照度、能耗、功率。灯具上报亮度时一并显示。时间为工作区主机的读取时间，Assist 快照没有每个实体的变化时间。
@@ -59,7 +61,7 @@ Home Assistant 默认停用 Hue 房间和区域灯组。需要显示灯组时，
 
 ## 环境要求 {#requirements}
 
-工作区主机和客户端均需 Aides 0.8.6 或更高版本及第 2 版生态服务能力。设备控制工具以 Home Assistant Core 2026.12.3 为审核基线。需要配置好的实例、合法账户及网络。组件不会代购托管和远程访问服务，服务商可能另行收费。请遵守实例限制，遇到限流先等待，历史数据过密时缩短时间范围。
+工作区主机和客户端均需 Aides 0.8.6 或更高版本，并支持第 2 版生态服务能力和 `widgetPresentation:1`。设备控制工具以 Home Assistant Core 2026.12.3 为审核基线。需要配置好的实例、合法账户及网络。组件不会代购托管和远程访问服务，服务商可能另行收费。请遵守实例限制，遇到限流先等待，历史数据过密时缩短时间范围。
 
 ## 权限 {#permissions}
 
@@ -75,7 +77,7 @@ Home Assistant 默认停用 Hue 房间和区域灯组。需要显示灯组时，
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)在隔离环境中运行检查、测试和归档核验。仅 component/ 进入包。
+使用 Node.js 24.12 或更高版本。未发布的源码需用支持 `connectors/` 和 `widgetPresentation:1` 的本地工具版本，将 AIDES_COMPONENT_CLI 设为其中 cli/index.mts 的绝对路径。工作流仍使用[上一版工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)。CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)在隔离环境中运行检查、测试和归档核验。仅 component/ 进入包。
 
 用 test/fixtures/room.json 和 test/fixtures/mapped.json 预览房间页面与小组件，用 test/fixtures/history.json 预览历史页面。中英文均检查正常、空、失败和拒绝状态。使用合成设备运行 EcoN01、GroupX02a、GroupX02b 和 GroupHueReadback 宿主测试，严禁操控真实家电测试。
 

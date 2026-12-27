@@ -1,5 +1,40 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.roomstatus.sample.temperature.title",
+          "value": "@l10n:widget.roomstatus.sample.temperature.value"
+        },
+        {
+          "title": "@l10n:widget.roomstatus.sample.humidity.title",
+          "value": "@l10n:widget.roomstatus.sample.humidity.value"
+        },
+        {
+          "title": "@l10n:widget.roomstatus.sample.lamp.title",
+          "value": "@l10n:widget.roomstatus.sample.lamp.value"
+        },
+        {
+          "title": "@l10n:widget.roomstatus.sample.daylight.title",
+          "value": "@l10n:widget.roomstatus.sample.daylight.value"
+        }
+      ]
+    }
+  },
   "emptyState": "@l10n:widget.roomEmpty",
   "errorState": "@l10n:widget.roomError",
   "dataSources": [
