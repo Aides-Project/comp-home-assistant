@@ -7,7 +7,7 @@ const definitions=manifest.connectors.map(entry=>JSON.parse(read(entry.entry)))
 const [historyConnector,deviceConnector]=definitions
 
 test('Device control and REST history are independently bound host routes',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(manifest.connectors.map(({id})=>id),['homehistory','homeassistant'])
   assert.deepEqual(definitions.map(d=>d.operations.map(o=>o.id)),[['history'],['devices','light','scene']])
   for(const [i,def] of definitions.entries()){

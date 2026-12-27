@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
-import ha from '../component/connector/homeassistant.json' with {type:'json'}
+import ha from '../component/connectors/homeassistant.json' with {type:'json'}
 import room from '../component/views/room.json' with {type:'json'}
 import widget from '../component/widgets/roomstatus.json' with {type:'json'}
 import legacy from './fixtures/room.json' with {type:'json'}

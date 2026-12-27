@@ -59,7 +59,7 @@ Choose a single real HA light for on/off (`@smartthings.power`) or a dimmable la
 
 ## Requirements
 
-Use Aides 0.8.3 or later with ecosystem services capability 2 on both client and workspace host. The reviewed Device control descriptors target Home Assistant Core 2026.12.3. This integration requires a configured instance, a permitted user and working network access. It does not purchase cloud hosting or remote access. Your provider may charge for those services. Instance policies and rate limits apply. Wait after rate limiting and shorten dense history requests.
+Use Aides 0.8.6 or later with ecosystem services capability 2 on both client and workspace host. The reviewed Device control descriptors target Home Assistant Core 2026.12.3. This integration requires a configured instance, a permitted user and working network access. It does not purchase cloud hosting or remote access. Your provider may charge for those services. Instance policies and rate limits apply. Wait after rate limiting and shorten dense history requests.
 
 ## Permissions
 

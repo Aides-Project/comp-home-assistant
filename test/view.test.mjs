@@ -85,7 +85,7 @@ test('Room observation and optional sensor sample use separate local timestamps'
 })
 
 test('Fixed mapping labels cover the host enums without exposing a way to edit capabilities', async () => {
-  const { default: connector } = await import('../component/connector/homeassistant.json', { with: { type: 'json' } })
+  const { default: connector } = await import('../component/connectors/homeassistant.json', { with: { type: 'json' } })
   const row = connector.operations.find(op => op.id === 'devices').output.properties.items.items
   for (const key of ['integration', 'capability', 'kind']) {
     const picker = table.children.find(node => node.initialField === key)

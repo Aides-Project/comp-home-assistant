@@ -3,7 +3,7 @@
   "id": "home-assistant",
   "name": "Home Assistant",
   "version": "1.1.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "View recorded readings and gaps for one Home Assistant sensor over the past 1, 6, 24 or 72 hours.",
   "license": "MIT",
   "keywords": [
@@ -18,12 +18,12 @@
     {
       "id": "homehistory",
       "name": "Home Assistant history",
-      "entry": "connector/homehistory.json"
+      "entry": "connectors/homehistory.json"
     },
     {
       "id": "homeassistant",
       "name": "Home Assistant devices (unavailable)",
-      "entry": "connector/homeassistant.json"
+      "entry": "connectors/homeassistant.json"
     }
   ],
   "skills": [
